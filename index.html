@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>도쿄 8박 9일 가족 여행</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #f8fafc; }
+        .tab-active { border-bottom: 3px solid #3b82f6; color: #3b82f6; }
+        .card { transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-6 shadow-lg sticky top-0 z-50">
+        <h1 class="text-2xl font-bold text-center">도쿄 가족 여행 ✈️</h1>
+        <p class="text-sm text-center opacity-90 mt-1">4/30 - 5/8 (8박 9일)</p>
+    </header>
+
+    <!-- Content -->
+    <main id="content" class="max-w-md mx-auto p-4">
+        <!-- App content will be injected here -->
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around p-3 shadow-inner z-50">
+        <button onclick="renderPage('itinerary')" class="nav-item flex flex-col items-center text-gray-500">
+            <i class="fas fa-calendar-alt text-xl"></i>
+            <span class="text-xs mt-1">여행계획</span>
+        </button>
+        <button onclick="renderPage('checklist')" class="nav-item flex flex-col items-center text-gray-500">
+            <i class="fas fa-tasks text-xl"></i>
+            <span class="text-xs mt-1">체크리스트</span>
+        </button>
+        <button onclick="renderPage('budget')" class="nav-item flex flex-col items-center text-gray-500">
+            <i class="fas fa-won-sign text-xl"></i>
+            <span class="text-xs mt-1">예산</span>
+        </button>
+    </nav>
+
+    <script>
+        const itineraryData = [
+            {
+                date: "4월 30일 (1일차)",
+                title: "도쿄 도착 및 아리아케 탐방",
+                desc: "11:20 나리타 공항 도착 후 호텔 이동. 체크인 후 오다이바 산책.",
+                lunch: "오다이바 아쿠아시티 내 '풍월(오코노미야키)'",
+                location: "Villa Fontaine Grand Tokyo Ariake",
+                mapUrl: "https://www.google.com/maps/search/Villa+Fontaine+Grand+Tokyo+Ariake"
+            },
+            {
+                date: "5월 1일 (2일차)",
+                title: "디즈니랜드 데이",
+                desc: "9세 아이를 위한 마법같은 하루. 오픈런 권장.",
+                lunch: "디즈니랜드 내 '퀸 오브 하트의 뱅킷 홀'",
+                location: "Tokyo Disneyland",
+                mapUrl: "https://www.google.com/maps/search/Tokyo+Disneyland"
+            },
+            {
+                date: "5월 2일 (3일차)",
+                title: "팀랩 & 긴자 쇼핑",
+                desc: "팀랩 플래닛 도쿄 관람 후 긴자에서 명품 및 소품 쇼핑.",
+                lunch: "긴자 '사토 요스케(이나니와 우동)'",
+                location: "teamLab Planets TOKYO",
+                mapUrl: "https://www.google.com/maps/search/teamLab+Planets+TOKYO"
+            },
+            {
+                date: "5월 3일 (4일차)",
+                title: "아사쿠사 & 스카이트리",
+                desc: "전통적인 일본 분위기 체험 및 도쿄 최고층 전망대.",
+                lunch: "아사쿠사 '아오이마루신(텐동)'",
+                location: "Senso-ji Temple",
+                mapUrl: "https://www.google.com/maps/search/Senso-ji"
+            },
+            {
+                date: "5월 4일 (5일차)",
+                title: "🚗 렌터카: 후지산 시바자쿠라",
+                desc: "렌터카로 이동. 후지산 배경의 분홍빛 꽃잔디 축제 관람.",
+                lunch: "가와구치코 주변 '호우토우 후도(지역 수제비)'",
+                location: "Fuji Shibazakura Festival",
+                mapUrl: "https://www.google.com/maps/search/Fuji+Shibazakura+Festival"
+            },
+            {
+                date: "5월 5일 (6일차)",
+                title: "어린이날: 우노 공원 & 동물원",
+                desc: "일본 어린이날 기념, 우에노 동물원 및 박물관 방문.",
+                lunch: "우에노 '야마베(돈카츠)'",
+                location: "Ueno Park",
+                mapUrl: "https://www.google.com/maps/search/Ueno+Park"
+            },
+            {
+                date: "5월 6일 (7일차)",
+                title: "시부야 & 하라주쿠",
+                desc: "스크램블 교차로 및 메이지 신궁, 다케시타 거리 산책.",
+                lunch: "시부야 '미야시타 파크 푸드홀'",
+                location: "Shibuya Crossing",
+                mapUrl: "https://www.google.com/maps/search/Shibuya+Crossing"
+            },
+            {
+                date: "5월 7일 (8일차)",
+                title: "토요스 시장 & 마지막 휴식",
+                desc: "호텔 근처 토요스 시장 구경 및 온천욕(아리아케 가든).",
+                lunch: "토요스 시장 '스시 다이(또는 근처 카이센동)'",
+                location: "Toyosu Market",
+                mapUrl: "https://www.google.com/maps/search/Toyosu+Market"
+            },
+            {
+                date: "5월 8일 (9일차)",
+                title: "귀국 준비",
+                desc: "12:30 비행기. 조식 후 리무진 버스로 공항 이동.",
+                lunch: "나리타 공항 내 푸드코트",
+                location: "Narita Airport Terminal 1",
+                mapUrl: "https://www.google.com/maps/search/Narita+Airport"
+            }
+        ];
+
+        let checklists = JSON.parse(localStorage.getItem('tokyo-checklist')) || [
+            { id: 1, text: "여권 및 비행기표 확인", checked: false },
+            { id: 2, text: "비지트 재팬 웹(VJW) 등록", checked: false },
+            { id: 3, text: "국제운전면허증 (5/4용)", checked: false },
+            { id: 4, text: "돼지코(110V 어댑터)", checked: false },
+            { id: 5, text: "상비약 (해열제, 소화제)", checked: false },
+            { id: 6, text: "디즈니랜드 앱 설치 및 티켓 등록", checked: false },
+            { id: 7, text: "동전 지갑 (일본 여행 필수)", checked: false }
+        ];
+
+        let budgetItems = JSON.parse(localStorage.getItem('tokyo-budget')) || [
+            { id: 1, category: "식비(점심)", amount: 1000000 },
+            { id: 2, category: "디즈니랜드 티켓", amount: 250000 },
+            { id: 3, category: "렌터카 & 주유", amount: 150000 },
+            { id: 4, category: "교통비 (IC카드 충전)", amount: 300000 },
+            { id: 5, category: "기타 쇼핑", amount: 500000 }
+        ];
+
+        function renderPage(page) {
+            const container = document.getElementById('content');
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('text-blue-600'));
+            
+            if (page === 'itinerary') {
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <h2 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-map-marked-alt mr-2 text-blue-500"></i> 일자별 상세 일정
+                        </h2>
+                        ${itineraryData.map((item, index) => `
+                            <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 card">
+                                <div class="flex justify-between items-start mb-2">
+                                    <span class="text-blue-600 font-bold text-sm">${item.date}</span>
+                                    <a href="${item.mapUrl}" target="_blank" class="bg-gray-100 px-3 py-1 rounded-full text-xs font-medium text-gray-600 hover:bg-blue-100 hover:text-blue-600 transition">
+                                        <i class="fas fa-location-dot mr-1"></i> 지도보기
+                                    </a>
+                                </div>
+                                <h3 class="font-bold text-lg text-gray-800 mb-1">${item.title}</h3>
+                                <p class="text-gray-600 text-sm mb-3">${item.desc}</p>
+                                <div class="bg-orange-50 p-3 rounded-lg border border-orange-100">
+                                    <span class="text-xs font-bold text-orange-600 block mb-1">🍴 추천 점심</span>
+                                    <span class="text-sm text-gray-700">${item.lunch}</span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            } else if (page === 'checklist') {
+                container.innerHTML = `
+                    <div class="bg-white p-6 rounded-2xl shadow-sm">
+                        <h2 class="text-xl font-bold mb-4 flex items-center">
+                            <i class="fas fa-clipboard-check mr-2 text-green-500"></i> 준비물 체크리스트
+                        </h2>
+                        <div class="space-y-3">
+                            ${checklists.map(item => `
+                                <div class="flex items-center p-3 hover:bg-gray-50 rounded-lg border-b border-gray-50 transition">
+                                    <input type="checkbox" ${item.checked ? 'checked' : ''} 
+                                        onchange="toggleCheck(${item.id})"
+                                        class="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-3 ${item.checked ? 'line-through text-gray-400' : 'text-gray-700'}">${item.text}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else if (page === 'budget') {
+                const total = budgetItems.reduce((sum, item) => sum + item.amount, 0);
+                container.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="bg-blue-600 p-6 rounded-2xl text-white shadow-md">
+                            <p class="text-blue-100 text-sm">예상 총 예산 (항공/숙박 제외)</p>
+                            <h2 class="text-3xl font-bold mt-1">₩ ${total.toLocaleString()}</h2>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl shadow-sm">
+                            <h2 class="text-xl font-bold mb-4">예산 항목별</h2>
+                            <div class="space-y-4">
+                                ${budgetItems.map(item => `
+                                    <div class="flex justify-between items-center border-b pb-2">
+                                        <span class="text-gray-600">${item.category}</span>
+                                        <span class="font-bold text-gray-800">₩ ${item.amount.toLocaleString()}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <p class="text-xs text-gray-400 mt-6 text-center">* 현지 환율 및 물가에 따라 변동될 수 있습니다.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function toggleCheck(id) {
+            checklists = checklists.map(item => 
+                item.id === id ? { ...item, checked: !item.checked } : item
+            );
+            localStorage.setItem('tokyo-checklist', JSON.stringify(checklists));
+            renderPage('checklist');
+        }
+
+        window.onload = () => renderPage('itinerary');
+    </script>
+</body>
+</html>
